@@ -85,7 +85,7 @@ Dependency Injection
 
 Object Manager
 
-Design Pattern Material :- https://www.oodesign.com/\
+Design Pattern Material :- https://www.oodesign.com/
 
 Magento 2 Documentations :- https://devdocs.mage-os.org/docs/main/data-interfaces-and-models
 

@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <!-- Top-level menu -->
+        <add id="Copilot_CustomHelper::customhelper" 
+             title="Custom Helper" 
+             module="Copilot_CustomHelper" 
+             sortOrder="10" 
+             action="customhelper/index/index" 
+             resource="Copilot_CustomHelper::customhelper" />
+
+        <!-- Child Menu -->
+        <add id="Copilot_CustomHelper::add_row"
+             title="Add Helper"
+             module="Copilot_CustomHelper"
+             sortOrder="20"
+             parent="Copilot_CustomHelper::customhelper"
+             action="customhelper/index/add"
+             resource="Copilot_CustomHelper::add_row"/>
+       
+    </menu>
+</config>

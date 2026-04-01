@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+
+    <table name="mycompany_helloworld_post"
+           resource="default"
+           engine="innodb"
+           comment="HelloWorld Posts Table">
+
+        <column name="post_id"
+                xsi:type="int"
+                padding="10"
+                unsigned="true"
+                nullable="false"
+                identity="true"
+                comment="Post ID"/>
+
+        <column name="title"
+                xsi:type="varchar"
+                length="255"
+                nullable="false"
+                comment="Post Title"/>
+
+        <column name="content"
+                xsi:type="text"
+                nullable="true"
+                comment="Post Content"/>
+
+        <column name="is_active"
+                xsi:type="smallint"
+                nullable="false"
+                default="1"
+                comment="Is Active"/>
+
+        <column name="created_at"
+                xsi:type="timestamp"
+                nullable="false"
+                default="CURRENT_TIMESTAMP"
+                comment="Created At"/>
+
+        <constraint xsi:type="primary"
+                    referenceId="PRIMARY">
+            <column name="post_id"/>
+        </constraint>
+
+        <index referenceId="MYCOMPANY_HELLOWORLD_POST_IS_ACTIVE"
+               indexType="btree">
+            <column name="is_active"/>
+        </index>
+
+    </table>
+
+</schema>

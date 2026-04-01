@@ -1,0 +1,17 @@
+[2026-02-19T12:39:18.346343+00:00] main.INFO: OrderIdentityPlugin::aroundIsEnabled returnValue: [] []
+[2026-02-19T12:39:18.347131+00:00] main.INFO: OrderIdentityPlugin::aroundIsEnabled returnValue: [] []
+[2026-02-19T12:39:18.743410+00:00] main.INFO: Razorpay Order: create order started with Magento OrderId:000000029 and amount:25000 [] []
+[2026-02-19T12:39:18.983404+00:00] main.INFO: New Razorpay Order (order_SI0VvibUX1jFWy) created for Magento OrderId:000000029 [] []
+[2026-02-19T12:39:20.778836+00:00] main.INFO: Data saved in razorpay_sales_order for Mage Order(000000029) [] []
+[2026-02-19T12:40:36.322648+00:00] main.INFO: Handler Signature Validate: RZP Signature Validation started.Array
+(
+    [razorpay_payment_id] => pay_SI0WxqGKs54C0O
+    [razorpay_order_id] => order_SI0VvibUX1jFWy
+    [razorpay_signature] => 05421adbb218451727a875361f6dd6919ca69e6b427db4b49b07c61da09dd2c9
+)
+ [] []
+[2026-02-19T12:40:36.324112+00:00] main.INFO: RZP signature validate: razorpay_payment_id = pay_SI0WxqGKs54C0O, razorpay_order_id = order_SI0VvibUX1jFWy, razorpay_signature = 05421adbb218451727a875361f6dd6919ca69e6b427db4b49b07c61da09dd2c9 [] []
+[2026-02-19T12:40:36.905961+00:00] main.INFO: Payment authorized completed for id : 000000029 [] []
+[2026-02-19T12:40:37.616403+00:00] main.INFO: Invoice generated for id : 000000029 [] []
+[2026-02-19T12:40:37.625932+00:00] main.INFO: OrderIdentityPlugin::aroundIsEnabled returnValue:1 [] []
+[2026-02-19T12:40:37.626173+00:00] main.INFO: OrderIdentityPlugin::aroundIsEnabled returnValue:1 [] []

@@ -1,0 +1,351 @@
+<?php $currentDirection = $block->getCurrentDirection(); $currentDirection = $block->getRequest()->getParam('direction') ?: 'ASC'; $currentSort = $block->getRequest()->getParam('sort'); ?> <div class="vendor-container"><div class="top-actions"><button type="button" onclick="window.location.href='<?= $block->getUrl('ethnicinfotech/account/form') ?>'" class="btn-primary"> Register</button> <input type="text" id="search-input" placeholder="Search by name, email, phone..."><button id="delete-selected" class="btn-danger" style="display:none;">Delete Selected</button></div><table id="vendor-table"><thead><tr><th><input type="checkbox" id="select-all"></th><th><a href="<?= $block->getUrl('*/*/register', [ 'sort' => 'entity_id', 'direction' => ($currentDirection == 'ASC') ? 'DESC' : 'ASC' ]) ?>" style="color: black; text-decoration: none;"> ID <?php if ($currentSort == 'entity_id'): ?> <?= ($currentDirection == 'ASC') ? '↑' : '↓'; ?> <?php endif; ?></a></th><th style="color: black;">Name</th><th style="color: black;">Email</th><th style="color: black;">Phone</th><th style="color: black;">Actions</th></tr></thead><tbody id="response-table"><?php foreach($block->getVendorCollection() as $vendor): ?> <tr><td><input type="checkbox" class="vendor-checkbox" value="<?= $vendor->getId(); ?>"></td><td><?= $vendor->getId(); ?></td><td><?= $vendor->getName(); ?></td><td><?= $vendor->getEmail(); ?></td><td><?= $vendor->getPhone(); ?></td><td><!-- <button class="edit-button btn-warning" data-id="<?= $vendor->getId(); ?>">Edit</button> --><a class="edit-button btn-warning" href="<?= $block->getUrl('ethnicinfotech/account/form') ?>?id=<?= $vendor->getId(); ?>" style="margin: 5px; text-decoration: none; color: black; "> Edit</a> <button class="delete-button btn-danger" data-id="<?= $vendor->getId(); ?>">Delete</button></td></tr><?php endforeach; ?></tbody></table></div><br> <style> .vendor-container { font-family: Arial; } .top-actions { margin-bottom: 20px; } #search-input { padding: 6px; width: 300px; margin-left: 20px; } table { width: 100%; border-collapse: collapse; } thead { background: #f5f5f5; } th, td { padding: 10px; border-bottom: 1px solid #ddd; } .form-group { margin-bottom: 15px; } .form-group input { width: 100%; padding: 6px; } .error { color: red; font-size: 13px; } .btn-primary { background: #0d6efd; color: white; padding: 6px 12px; border: none; } .btn-success { background: #198754; color: white; padding: 6px 12px; border: none; } .btn-danger { background: #dc3545; color: white; padding: 6px 12px; border: none; } .btn-warning { background: #ffc107; color: black; padding: 6px 12px; border: none; }</style><script type="text/javascript">
+require(['jquery'], function($) {
+    var ajaxUrl = "<?= $block->getUrl('ethnicinfotech/ajax/register') ?>";
+    var deleteUrl = "<?= $block->getUrl('ethnicinfotech/ajax/delete') ?>";
+    var editUrl = "<?= $block->getUrl('ethnicinfotech/ajax/edit') ?>";
+    var searchUrl = "<?= $block->getUrl('ethnicinfotech/ajax/search') ?>";
+
+
+
+    /* ================= ADD / UPDATE ================= */
+
+    
+
+    
+
+    
+
+    
+    
+    
+    
+    
+    
+    
+
+    
+
+    
+
+    
+    
+    
+
+    
+
+    
+    
+    
+    
+
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+    
+    
+    
+    
+
+    $('#submit-button').click(function(e) {
+        e.preventDefault();
+
+        
+        if (!validateForm()) return;
+
+        
+        var formData = new FormData($('#register-form')[0]);
+
+        
+        var vendorId = $('#vendor_id').val();
+        if (!vendorId) {
+            
+            console.log('Inserting new vendor');
+        } else {
+            
+            console.log('Updating existing vendor with ID: ' + vendorId);
+        }
+
+        
+        var ajaxUrl = "<?= $block->getUrl('ethnicinfotech/account/save') ?>";
+        $.ajax({
+            url: ajaxUrl,
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function(response) {
+                if (response.success) {
+                    var id = response.data.id;
+
+                    var existingRow = $('#response-table tr').filter(function() {
+                        return $(this).find('td').eq(1).text() == id;
+                    });
+
+                    if (existingRow.length) {
+                        
+                        existingRow.find('td').eq(2).text(response.data.name);
+                        existingRow.find('td').eq(3).text(response.data.email);
+                        existingRow.find('td').eq(4).text(response.data.phone);
+
+                        alert('Vendor updated successfully!');
+                    } else {
+                        
+                        $('#response-table').append(
+                            '<tr>' +
+                            '<td><input type="checkbox" class="vendor-checkbox" value="' +
+                            id + '"></td>' +
+                            '<td>' + id + '</td>' +
+                            '<td>' + response.data.name + '</td>' +
+                            '<td>' + response.data.email + '</td>' +
+                            '<td>' + response.data.phone + '</td>' +
+                            '<td>' +
+                            '<button class="edit-button btn-warning" data-id="' + id +
+                            '">Edit</button> ' +
+                            '<button class="delete-button btn-danger" data-id="' + id +
+                            '">Delete</button>' +
+                            '</td>' +
+                            '</tr>'
+                        );
+
+                        
+                        $('#register-form')[0].reset();
+                        $('#vendor_id').val('');
+                    }
+                } else {
+                    alert(response.message || 'Error saving vendor!');
+                }
+            },
+            error: function() {
+                alert('Something went wrong!');
+            }
+        });
+    });
+
+
+
+
+    /* ================= EDIT ================= */
+
+    
+
+    
+
+    
+    
+    
+    
+    
+    
+    
+
+    
+
+    
+    
+    
+    
+
+    
+    
+    
+    
+    
+
+    
+    
+
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    $(document).ready(function() {
+        var urlParams = new URLSearchParams(window.location.search);
+        var vendorId = urlParams.get('id');
+
+        if (vendorId) {
+            $.ajax({
+                url: "<?= $block->getUrl('ethnicinfotech/ajax/edit') ?>",
+                type: 'POST',
+                data: {
+                    vendor_id: vendorId
+                },
+                success: function(response) {
+                    if (response.success) {
+                        $('#vendor_id').val(response.data.id);
+                        $('#vendor_name').val(response.data.name);
+                        $('#vendor_email').val(response.data.email);
+                        $('#vendor_phone').val(response.data.phone);
+                    } else {
+                        alert('Vendor data not found.');
+                    }
+                }
+            });
+        }
+    });
+
+
+    /* ================= SINGLE DELETE ================= */
+
+    $(document).on('click', '.delete-button', function() {
+
+        var vendorId = $(this).data('id');
+
+        if (confirm('Are you sure you want to delete this record?')) {
+
+            $.post(deleteUrl, {
+                vendor_id: vendorId
+            }, function(response) {
+
+                if (response.success) {
+
+                    $('#response-table tr').filter(function() {
+                        return $(this).find('td').eq(1).text() == vendorId;
+                    }).remove();
+                }
+            });
+        }
+    });
+
+    /* ================= SELECT ALL ================= */
+
+    $(document).on('change', '#select-all', function() {
+        $('.vendor-checkbox').prop('checked', $(this).prop('checked'));
+        toggleDeleteBtn();
+    });
+
+    $(document).on('change', '.vendor-checkbox', function() {
+
+        $('#select-all').prop(
+            'checked',
+            $('.vendor-checkbox').length === $('.vendor-checkbox:checked').length
+        );
+
+        toggleDeleteBtn();
+    });
+
+    function toggleDeleteBtn() {
+        if ($('.vendor-checkbox:checked').length > 0) {
+            $('#delete-selected').show();
+        } else {
+            $('#delete-selected').hide();
+        }
+    }
+
+    /* ================= BULK DELETE ================= */
+
+    $('#delete-selected').click(function() {
+
+        var selectedIds = [];
+
+        $('.vendor-checkbox:checked').each(function() {
+            selectedIds.push($(this).val());
+        });
+
+        if (!selectedIds.length) {
+            alert('Select at least one record');
+            return;
+        }
+
+        if (confirm('Delete selected records?')) {
+
+            $.post(deleteUrl, {
+                vendor_ids: selectedIds
+            }, function(response) {
+
+                if (response.success) {
+
+                    $('.vendor-checkbox:checked').each(function() {
+                        $(this).closest('tr').remove();
+                    });
+
+                    $('#delete-selected').hide();
+                    $('#select-all').prop('checked', false);
+                }
+            });
+        }
+    });
+
+    /* ================= SEARCH ================= */
+
+    $('#search-input').keyup(function() {
+
+        var keyword = $(this).val();
+
+        $.post(searchUrl, {
+            keyword: keyword
+        }, function(response) {
+
+            $('#response-table').empty();
+
+            $.each(response.data, function(i, item) {
+
+                $('#response-table').append(
+                    '<tr>' +
+                    '<td><input type="checkbox" class="vendor-checkbox" value="' +
+                    item.id +
+                    '"></td>' +
+                    '<td>' + item.id + '</td>' +
+                    '<td>' + item.name + '</td>' +
+                    '<td>' + item.email + '</td>' +
+                    '<td>' + item.phone + '</td>' +
+                    '<td>' +
+                    '<button class="edit-button btn-warning" data-id="' + item.id +
+                    '">Edit</button> ' +
+                    '<button class="delete-button btn-danger" data-id="' + item.id +
+                    '">Delete</button>' +
+                    '</td>' +
+                    '</tr>'
+                );
+            });
+
+        });
+    });
+
+});</script>

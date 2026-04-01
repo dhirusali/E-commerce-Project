@@ -1,0 +1,82 @@
+<?php $vendorData = $block->getVendorData(); ?> <h2>Registration Form</h2><hr><form id="register-form" action="<?= $block->getUrl('ethnicinfotech/account/save') ?>" method="post" onsubmit="return validateForm();"><input type="hidden" name="form_key" value="<?= $block->getFormKey(); ?>" /><input type="hidden" name="vendor_id" value="<?= $vendorData['entity_id'] ?? '' ?>"><div><label>Name :-</label><br> <input type="text" name="name" id="vendor_name" value="<?= $vendorData['name'] ?? '' ?>"><div class="error" id="name-error"></div></div><br> <div><label>Email :-</label><br> <input type="email" name="email" id="vendor_email" value="<?= $vendorData['email'] ?? '' ?>"><div class="error" id="email-error"></div></div><br> <div><label>Phone :-</label><br> <input type="text" name="phone" id="vendor_phone" value="<?= $vendorData['phone'] ?? '' ?>"><div class="error" id="phone-error"></div></div><br> <button type="submit" id="submit-button" style="background-color: #c5b3e6; color: black; border: 1px solid grey; margin: 5px;"> Submit</button></form><style> .error { color: red; font-size: 13px; margin-top: 4px; }</style><script>
+require(['jquery'], function($) {
+
+    function validateForm() {
+
+        var name = $('#vendor_name').val().trim();
+        var email = $('#vendor_email').val().trim();
+        var phone = $('#vendor_phone').val().trim();
+
+        $('.error').text('');
+        var valid = true;
+
+        
+        if (name === '') {
+            $('#name-error').text('Name is required');
+            valid = false;
+        }
+
+        
+        var emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+        if (email === '') {
+            $('#email-error').text('Email is required');
+            valid = false;
+        } else if (!email.match(emailPattern)) {
+            $('#email-error').text('Enter valid email');
+            valid = false;
+        }
+
+        
+        var phonePattern = /^[0-9]{10}$/;
+        if (phone === '') {
+            $('#phone-error').text('Phone is required');
+            valid = false;
+        } else if (!phone.match(phonePattern)) {
+            $('#phone-error').text('Enter 10 digit phone');
+            valid = false;
+        }
+
+        return valid;
+    }
+
+
+    $(document).ready(function() {
+
+        $('#submit-button').click(function(e) {
+            e.preventDefault();
+
+            if (!validateForm()) return;
+
+            var formData = new FormData($('#register-form')[0]);
+            var ajaxUrl = "<?= $block->getUrl('ethnicinfotech/account/save') ?>";
+
+            $.ajax({
+                url: ajaxUrl,
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+
+                    if (response.success) {
+
+                        if (response.action === 'inserted') {
+                            alert('Data Inserted Successfully!');
+                        } else if (response.action === 'updated') {
+                            alert('Data Updated Successfully!');
+                        }
+
+                        window.location.href =
+                            "<?= $block->getUrl('ethnicinfotech/account/register') ?>";
+
+                    } else {
+                        alert(response.message || 'Error saving vendor!');
+                    }
+                },
+                error: function() {
+                    alert('Something went wrong!');
+                }
+            });
+        });
+    });
+});</script>

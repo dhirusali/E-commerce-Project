@@ -1,0 +1,100 @@
+(1). Remote Method Invocation (RMI)
+(2). Wireless Markup Language (WMP)
+(3). E-Ball Technology
+(4). BitTorrent
+(5). ElasticSearch
+
+
+
+app
+bin
+dev
+generated
+lib
+phpserver
+pub
+setup
+var
+vendor
+
+      
+
+https://youtu.be/jr7WLWxL1ac?si=RL2Yqv-kZzCSnlHy
+
+Whatever questions I asked you today, please give me a daily update task in bullet points with simple English.
+
+How we Can Work upon Cache Management.
+
+-----------------------------
+      ElasticSearch
+-----------------------------
+
+password :-9x3Iy_RNqbvDGFHiTOdj
+
+curl -k -u elastic:'9x3Iy_RNqbvDGFHiTOdj' https://localhost:9200
+    
+
+enrollement token cmd :- sudo /usr/share/elasticsearch/bin/elasticsearch-create-enrollment-token -s kibana
+verification code cmd :- sudo /usr/share/kibana/bin/kibana-verification-code
+
+86922100803
+
+routes.xml tells magento which module should handle a specific route from the URL
+
+Magento 2 Playlist :- https://youtube.com/playlist?list=PLKdmkv1mkKFE_xOl3tG3f36unma2ba5AJ&si=lJQxlVUKzJ19SZ9u
+
+Playlist :- https://www.youtube.com/watch?v=3O6eYd8pUM8&list=RD3QhajVg6SjE&index=4
+
+
+ rm -rf generated/ pub/static/frontend/ var/view_preprocessed/
+
+
+https://magento.stackexchange.com/questions/199085/magento-2-change-the-entire-width-of-theme :- for max_width
+
+Adobe Commerce Documentations :- https://developer.adobe.com/commerce/php/development/
+
+Magento 2 References websites :- https://www.mageants.com/
+
+
+1️⃣ Which Block class should be created
+2️⃣ Which Template (.phtml) should be rendered
+3️⃣ Where the block should appear on the page
+
+
+How objects should be created
+
+Which classes should be injected
+
+How Magento should resolve dependencies
+
+Magento Module Architecture
+
+Controllers
+
+Layout XML
+
+Blocks & Templates
+
+Product Types
+
+Product Attributes
+
+Model / Resource Model / Collection
+
+Dependency Injection
+
+Object Manager
+
+Design Pattern Material :- https://www.oodesign.com/\
+
+Magento 2 Documentations :- https://devdocs.mage-os.org/docs/main/data-interfaces-and-models
+
+
+
+ElasticSearch is a Distributed, Open-Source Search, Analytic Engine used to store, search and anaylyze large amount of data near real-time
+
+
+https://cricheroes.com/player-profile/12383411/dhiraj-wadhe/matches
+
+
+Dot Net Tutorials Link :- https://dotnettutorials.net/

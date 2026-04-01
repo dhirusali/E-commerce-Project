@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="customer_account"/>
+    <body>
+        <referenceContainer name="content">
+           <block class="Task\EthnicInfotech\Block\Account\Register"
+                   name="ethnicinfotech.register"
+                   template="Task_EthnicInfotech::account/register.phtml"/>
+
+                   <block class="Magento\Theme\Block\Html\Pager"
+                       name="vendor.pager"
+                       as="pager"
+                       template="Magento_Theme::html/pager.phtml">
+                        <arguments>
+                            <argument name="show_per_page" xsi:type="boolean">false</argument>
+                        </arguments>
+                  </block>
+        </referenceContainer>
+    </body>
+</page>
+
+

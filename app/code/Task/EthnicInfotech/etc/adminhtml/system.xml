@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Config/etc/system_file.xsd">
+    <system>          
+       <section id="ethnic_section" translate="label" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Ethnic Infotech</label>
+            <tab>custom_tab</tab>
+            <resource>Vendor_Registration::config</resource>
+            <group id="informations" translate="label" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1">
+                <label>Options</label>
+
+                <!-- Enable Field for Frontend Tab -->
+               <field id="enable_tab" 
+                    translate="label" 
+                    type="select" 
+                    sortOrder="10" 
+                    showInDefault="1" 
+                    showInWebsite="1" 
+                    showInStore="1" 
+                    canRestore="1">
+                    <label>Enable Ethnic Infotech Tab</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

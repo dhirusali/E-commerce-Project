@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Menu/etc/menu.xsd">
+
+   <menu>
+    <!-- Main Menu -->
+    <add id="Admin_Ethnic::main_menu"
+         title="Custom Menu"
+         module="Admin_Ethnic"
+         sortOrder="10"
+         resource="Admin_Ethnic::main_menu"/>
+
+    <!-- Heading (Details) -->
+    <add id="Admin_Ethnic::details"
+         title="Details"
+         module="Admin_Ethnic"
+         sortOrder="20"
+         parent="Admin_Ethnic::main_menu"
+         resource="Admin_Ethnic::details"/>
+
+    <!-- Sub Menu -->
+    <add id="Admin_Ethnic::sub_menu"
+         title="My Custom Page"
+         module="Admin_Ethnic"
+         parent="Admin_Ethnic::details"
+         action="admin_ethnic/index/index"
+         sortOrder="30"
+         resource="Admin_Ethnic::sub_menu"/>
+</menu>
+
+</config>

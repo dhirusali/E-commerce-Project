@@ -1,0 +1,1 @@
+"Fatal Error: 'Declaration of Wed\\CustomApi\\Model\\Hello::getMessage($name) must be compatible with Wed\\CustomApi\\Api\\HelloInterface::getMessage()' in '\/home\/ethnic-tech\/php\/magento_project\/magento248\/app\/code\/Wed\/CustomApi\/Model\/Hello.php' on line 8"

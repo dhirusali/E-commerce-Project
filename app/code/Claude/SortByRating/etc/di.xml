@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="additionalFieldsProviderForElasticsearch" type="Magento\AdvancedSearch\Model\Adapter\DataMapper\AdditionalFieldsProvider">
+       <arguments>
+           <argument name="fieldsProviders" xsi:type="array">
+               <item name="rating" xsi:type="object">Claude\SortByRating\Model\Adapter\BatchDataMapper\RatingProvider</item>
+           </argument>
+       </arguments>
+   </virtualType>
+
+   <type name="Magento\Elasticsearch\Model\Adapter\FieldMapper\Product\CompositeFieldProvider">
+       <arguments>
+           <argument name="providers" xsi:type="array">
+               <item name="rating_sort" xsi:type="object">Claude\SortByRating\Model\Elasticsearch\Adapter\FieldMapper\RatingField</item>
+           </argument>
+       </arguments>
+   </type>
+
+   <type name="Magento\Catalog\Block\Product\ProductList\Toolbar">
+       <plugin name="vendor_catalog_toolbar_plugin" type="Claude\SortByRating\Plugin\Catalog\Block\Product\ProductList\Toolbar" />
+   </type>
+   
+</config>

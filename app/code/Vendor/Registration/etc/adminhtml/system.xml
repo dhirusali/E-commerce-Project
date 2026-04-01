@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Config/etc/system_file.xsd">
+
+    <system>            
+
+        <!-- Custom Tab -->
+        <tab id="custom_tab" translate="label" sortOrder="100">
+            <label>Custom Tab</label>
+        </tab>
+
+        <!-- Custom Section -->
+        <section id="custom_section_1" translate="label" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Custom Configuration</label>
+            <tab>custom_tab</tab>
+            <resource>Vendor_Registration::config</resource>
+
+            <!-- Group -->
+            <group id="general" translate="label" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1">
+                <label>General Settings</label>
+
+                <!-- Enable Field -->
+                <field id="enable" 
+                    translate="label" 
+                    type="select" 
+                    sortOrder="10" 
+                    showInDefault="1" 
+                    showInWebsite="1" 
+                    showInStore="1" 
+                    canRestore="1">
+                    <label>Enable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+
+                <!-- Custom Text Field -->
+                <field id="custom_field_1"
+                       translate="label"
+                       type="text"
+                       sortOrder="20"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Custom Text Field</label>
+                    <comment>Enter a custom value</comment>
+                </field>
+            </group>
+        </section>
+        <!-- Custom Section 2 -->
+        <section id="custom_section_2" 
+            translate="label" 
+            sortOrder="150" 
+            showInDefault="1" 
+            showInWebsite="1" 
+            showInStore="1">
+            <label>Custom Section</label>
+            <tab>custom_tab</tab>
+            <resource>Vendor_Registration::config</resource>
+
+            <group id="section" translate="label" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1">
+                <label>Section Settings</label>
+
+                <!-- Custom Dropdown Field -->
+                <field id="custom_field"
+                    translate="label"
+                    type="select"
+                    sortOrder="10"
+                    showInDefault="1"
+                    showInWebsite="1"
+                    showInStore="1"
+                    canRestore="1">
+                    <label>Custom Dropdown</label>
+                    <source_model>Vendor\Registration\Model\Source\CustomOption</source_model> <!-- Reference to the Source Model -->
+                </field>
+
+            </group>
+        </section>
+
+    </system>
+
+</config>
+
+
+
+
+
+  <!-- Country Dropdown -->
+                <!-- <field id="country"
+                    translate="label"
+                    type="select"
+                    sortOrder="10"
+                    showInDefault="1"
+                    showInWebsite="1"
+                    showInStore="1">
+                    <label>Country</label>
+                    <source_model>Magento\Directory\Model\Config\Source\Country</source_model>
+                </field> -->
+
+                <!-- Ethnic Value Text Field -->
+                <!-- <field id="ethnic_value"
+                    translate="label"
+                    type="text"
+                    sortOrder="20"
+                    showInDefault="1"
+                    showInWebsite="1"
+                    showInStore="1">
+                    <label>Ethnic Value</label>
+                    <comment>Enter ethnic information value</comment>
+                </field> -->

@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+
+    <acl>
+    <resources>
+        <resource id="Magento_Backend::admin">
+            <resource id="Admin_Ethnic::main_menu" title="Custom Menu" sortOrder="100">
+                <resource id="Admin_Ethnic::details" title="Details"/>
+                <resource id="Admin_Ethnic::sub_menu" title="My Custom Page"/>
+            </resource>
+        </resource>
+    </resources>
+</acl>
+
+</config>
